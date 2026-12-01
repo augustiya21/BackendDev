@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backend Development – Augustiya Negi</title>
+<meta name="description" content="Backend development labs, lectures and assignments by Augustiya Negi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #15212c;
+  --muted: #55646f;
+  --line: #cfd7de;
+  --live: #0b7a4b;
+  --live-bg: #d9f1e5;
+  --local: #8a4b00;
+  --local-bg: #fbe8cf;
+  --link: #1a4fd6;
+  --display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --code: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10171d; --surface: #18222b; --ink: #e8eef3; --muted: #93a3b0; --line: #2b3946;
+    --live: #5fd69f; --live-bg: #15382a; --local: #f0b66b; --local-bg: #3b2a12; --link: #8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222b; --ink: #e8eef3; --muted: #93a3b0; --line: #2b3946;
+  --live: #5fd69f; --live-bg: #15382a; --local: #f0b66b; --local-bg: #3b2a12; --link: #8fb0ff;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header { padding: 4rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+.req {
+  font-family: var(--code); font-size: .95rem; color: var(--muted);
+  margin: 0 0 1.25rem; overflow-wrap: anywhere;
+}
+.req b { color: var(--live); font-weight: 600; }
+h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -.02em;
+  font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: 1.02; margin: 0 0 1rem;
+}
+.lede { max-width: 38rem; margin: 0; color: var(--muted); font-size: 1.15rem; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+section { padding: 2.5rem 0 .5rem; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.55rem; margin: 0 0 .35rem; letter-spacing: -.01em; }
+.sub { margin: 0 0 1.25rem; color: var(--muted); max-width: 40rem; }
+
+ul.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+ul.rows li {
+  display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: baseline;
+  padding: .95rem 0; border-bottom: 1px solid var(--line);
+}
+.title { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.title a { color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 2px; }
+.title a:hover { color: var(--link); text-decoration-color: currentColor; }
+.desc { grid-column: 1; color: var(--muted); font-size: .98rem; }
+.path { grid-column: 1; font-family: var(--code); font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.tag {
+  grid-column: 2; grid-row: 1; font-family: var(--display); font-weight: 500; font-size: .85rem;
+  padding: .15rem .6rem; border-radius: 999px; white-space: nowrap;
+}
+.tag.live { background: var(--live-bg); color: var(--live); }
+.tag.local { background: var(--local-bg); color: var(--local); }
+.tasks { grid-column: 1; display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .95rem; }
+
+footer { margin-top: 3rem; padding: 1.75rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+footer p { margin: 0 0 .3rem; }
+
+@media (max-width: 34rem) {
+  header { padding-top: 2.5rem; }
+  ul.rows li { grid-template-columns: 1fr; }
+  .tag { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .25rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="req">GET /augustiya21/BackendDev &nbsp;<b>200 OK</b></p>
+  <h1>Backend Development</h1>
+  <p class="lede">Labs, lecture exercises and assignments by <strong>Augustiya Negi</strong>. The browser projects open right here. The Node.js, Python and Django projects need a server, so those link to their code on GitHub.</p>
+</header>
+
+<section>
+  <h2>Open in your browser</h2>
+  <p class="sub">Plain HTML, CSS and JavaScript. Notes and to-dos are saved in your browser’s localStorage.</p>
+  <ul class="rows">
+    <li>
+      <span class="title"><a href="Backend%20Theory/Assignment%201/notes-app/index.html">Assignment 1: Notes app</a></span>
+      <span class="tag live">Live</span>
+      <span class="desc">Add, search and delete notes. They stay after a refresh.</span>
+      <span class="path">Backend Theory/Assignment 1/notes-app</span>
+    </li>
+    <li>
+      <span class="title"><a href="Backend%20Theory/Assignment%201/single-file/index.html">Assignment 1: Notes app, single file</a></span>
+      <span class="tag live">Live</span>
+      <span class="desc">The same assignment as one self-contained HTML file.</span>
+      <span class="path">Backend Theory/Assignment 1/single-file</span>
+    </li>
+    <li>
+      <span class="title"><a href="Backend%20Lab/Experiment1/index.html">Experiment 1: HTML5 page</a></span>
+      <span class="tag live">Live</span>
+      <span class="desc">Web fundamentals and page structure.</span>
+      <span class="path">Backend Lab/Experiment1</span>
+    </li>
+    <li>
+      <span class="title"><a href="Backend%20Lab/Experiment7%2C8/index.html">Experiments 7 and 8: JavaScript to-do</a></span>
+      <span class="tag live">Live</span>
+      <span class="desc">ES6, DOM manipulation and events.</span>
+      <span class="path">Backend Lab/Experiment7,8</span>
+    </li>
+    <li>
+      <span class="title">Lecture 7: Web storage tasks</span>
+      <span class="tag live">Live</span>
+      <span class="desc">localStorage and sessionStorage exercises, plus a to-do list.</span>
+      <span class="tasks">
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task1/index.html">Task 1</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task2/index.html">Task 2</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task3/index.html">Task 3</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task4/index.html">Task 4</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task5/index.html">Task 5</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task6/index.html">Task 6</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/Task7/index.html">Task 7</a>
+        <a href="Backend%20Theory/L07%20Web%20Storage%20APIs%20and%20DevTools/todo-list/index.html">To-do list</a>
+      </span>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Backend labs</h2>
+  <p class="sub">Run these on your own machine. Each folder’s README has the commands.</p>
+  <ul class="rows">
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/eisenhower-todo">Eisenhower Todo</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Task manager sorted by urgency and importance. Express, EJS and MongoDB.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/Experiment12">Experiment 12</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Node.js, Express routing, HTTP methods and EJS.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/Experiment12B">Experiment 12B</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Cookies, sessions and state management.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/Experiment13">Experiment 13</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">MongoDB and Mongoose.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/Experiment15">Experiment 15</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Django to-do application with SQLite.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Lab/Experiment15B">Experiment 15B</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Extended Django applications and API practice.</span>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lectures and assignments</h2>
+  <p class="sub">Express, Flask, FastAPI, ORMs, Django and Docker, in lecture order.</p>
+  <ul class="rows">
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L03%20Setting%20Up%20the%20Backend%20Environment">Lecture 3: Backend environment</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Node.js, Express, EJS and a first Flask app.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory">Lectures 4 to 8</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">HTTP requests, FastAPI, sessions and cookies, web storage, and server-side rendering.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L15%20ORM%20and%20ODM">Lecture 15: ORM and ODM</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">SQLAlchemy and Mongoose.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L19%20RESTful%20API%20Development">Lecture 19: RESTful API development</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Student API with FastAPI and SQLAlchemy, and Pydantic validation.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L25%20Express%20REST%20API">Lecture 25: Express REST API</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">An Express API with JSON middleware.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L26%20Django%20Student%20System">Lecture 26: Django student system</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">Models, views, URLs and middleware.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/L37-39%20Docker">Lectures 37 to 39: Docker</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">A containerised FastAPI student API.</span>
+    </li>
+    <li>
+      <span class="title"><a href="https://github.com/augustiya21/BackendDev/tree/main/Backend%20Theory/Assignment%202">Assignment 2: PostgreSQL JSONB</a></span>
+      <span class="tag local">Run locally</span>
+      <span class="desc">A product catalogue that uses PostgreSQL as both SQL and NoSQL.</span>
+    </li>
+  </ul>
+</section>
+
+<footer>
+  <p>Augustiya Negi, B.Tech Computer Science.</p>
+  <p><a href="https://github.com/augustiya21/BackendDev">Source code on GitHub</a></p>
+</footer>
+
+</div>
+</body>
+</html>
