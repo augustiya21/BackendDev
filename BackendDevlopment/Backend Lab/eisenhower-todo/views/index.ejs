@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eisenhower Todo</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div>
+            <h1>Eisenhower Todo</h1>
+            <p>Manage tasks using the Eisenhower Matrix</p>
+        </div>
+        <a href="/tasks/new" class="add-btn">+ Add Task</a>
+    </header>
+
+    <div class="matrix">
+        <section class="quadrant">
+            <div class="quadrant-header">
+                <h2>Do</h2>
+                <span>Urgent & Important</span>
+            </div>
+            <% const doTasks = tasks.filter(task => task.isUrgent && task.isImportant); %>
+            <% if (doTasks.length === 0) { %><p class="empty">No tasks here.</p><% } %>
+            <% doTasks.forEach(task => { %>
+                <div class="task">
+                    <h3><%= task.title %></h3>
+                    <p><%= task.description %></p>
+                    <form action="/tasks/<%= task._id %>/delete" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            <% }); %>
+        </section>
+
+        <section class="quadrant">
+            <div class="quadrant-header">
+                <h2>Schedule</h2>
+                <span>Not Urgent & Important</span>
+            </div>
+            <% const scheduleTasks = tasks.filter(task => !task.isUrgent && task.isImportant); %>
+            <% if (scheduleTasks.length === 0) { %><p class="empty">No tasks here.</p><% } %>
+            <% scheduleTasks.forEach(task => { %>
+                <div class="task">
+                    <h3><%= task.title %></h3>
+                    <p><%= task.description %></p>
+                    <form action="/tasks/<%= task._id %>/delete" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            <% }); %>
+        </section>
+
+        <section class="quadrant">
+            <div class="quadrant-header">
+                <h2>Delegate</h2>
+                <span>Urgent & Not Important</span>
+            </div>
+            <% const delegateTasks = tasks.filter(task => task.isUrgent && !task.isImportant); %>
+            <% if (delegateTasks.length === 0) { %><p class="empty">No tasks here.</p><% } %>
+            <% delegateTasks.forEach(task => { %>
+                <div class="task">
+                    <h3><%= task.title %></h3>
+                    <p><%= task.description %></p>
+                    <form action="/tasks/<%= task._id %>/delete" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            <% }); %>
+        </section>
+
+        <section class="quadrant">
+            <div class="quadrant-header">
+                <h2>Eliminate</h2>
+                <span>Not Urgent & Not Important</span>
+            </div>
+            <% const eliminateTasks = tasks.filter(task => !task.isUrgent && !task.isImportant); %>
+            <% if (eliminateTasks.length === 0) { %><p class="empty">No tasks here.</p><% } %>
+            <% eliminateTasks.forEach(task => { %>
+                <div class="task">
+                    <h3><%= task.title %></h3>
+                    <p><%= task.description %></p>
+                    <form action="/tasks/<%= task._id %>/delete" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            <% }); %>
+        </section>
+    </div>
+</div>
+</body>
+</html>

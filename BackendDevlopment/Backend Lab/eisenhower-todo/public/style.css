@@ -1,0 +1,120 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 { margin-bottom: 5px; }
+.header p { margin-top: 0; color: #666; }
+
+.add-btn, .submit-btn, .back-btn, .delete-btn {
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 10px 15px;
+    display: inline-block;
+}
+
+.add-btn, .submit-btn { background: #2563eb; color: white; }
+.delete-btn { background: #dc2626; color: white; padding: 7px 11px; }
+.back-btn { background: #6b7280; color: white; margin-left: 8px; }
+
+.matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.quadrant {
+    min-height: 280px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.quadrant-header {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}
+
+.quadrant-header h2 { margin: 0 0 5px; }
+.quadrant-header span { color: #666; font-size: 14px; }
+
+.task {
+    background: #f8fafc;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.task h3 { margin: 0 0 8px; }
+.task p { color: #555; margin-bottom: 12px; }
+.empty { color: #888; font-style: italic; }
+
+.form-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.form-container h1 { margin-top: 0; }
+
+.form-container label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-container input[type="text"],
+.form-container textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+}
+
+@media (max-width: 700px) {
+    .matrix { grid-template-columns: 1fr; }
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
